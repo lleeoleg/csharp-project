@@ -1,0 +1,96 @@
+@model IEnumerable<Csharp_project.Models.Work>
+
+@{
+    ViewData["Title"] = "Произведения";
+}
+
+<h1>Произведения</h1>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" name="search" class="form-control" placeholder="Поиск..." value="@ViewBag.Search" />
+            </div>
+            <div class="col-md-2">
+                <select name="searchType" class="form-select">
+                    <option value="">Все</option>
+                    <option value="title" selected="@(ViewBag.SearchType == "title")">Название</option>
+                    <option value="author" selected="@(ViewBag.SearchType == "author")">Автор</option>
+                    <option value="genre" selected="@(ViewBag.SearchType == "genre")">Жанр</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="genre" class="form-select">
+                    <option value="">Все жанры</option>
+                    @foreach (var genre in Enum.GetValues(typeof(Csharp_project.Models.Genre)))
+                    {
+                        <option value="@genre" selected="@(ViewBag.Genre?.ToString() == genre.ToString())">@genre</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="sortBy" class="form-select">
+                    <option value="">По дате</option>
+                    <option value="rating" selected="@(ViewBag.SortBy == "rating")">По рейтингу</option>
+                    <option value="comments" selected="@(ViewBag.SortBy == "comments")">По комментариям</option>
+                    <option value="genre" selected="@(ViewBag.SortBy == "genre")">По жанру</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Поиск</button>
+                <a asp-action="Index" class="btn btn-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Жанр</th>
+            <th>Дата публикации</th>
+            <th>Рейтинг</th>
+            <th>Комментарии</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@(item.Author?.Login ?? "Удаленный пользователь")</td>
+                <td>@Html.DisplayFor(modelItem => item.Genre)</td>
+                <td>@Html.DisplayFor(modelItem => item.PublicationDate)</td>
+                <td>@(item.Ratings.Any() ? item.Ratings.Average(r => r.Value).ToString("F1") : "0")</td>
+                <td>@item.Comments.Count</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Читать</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" 
+                       asp-route-page="@i" 
+                       asp-route-search="@ViewBag.Search"
+                       asp-route-searchType="@ViewBag.SearchType"
+                       asp-route-genre="@ViewBag.Genre"
+                       asp-route-sortBy="@ViewBag.SortBy">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+

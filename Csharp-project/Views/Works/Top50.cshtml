@@ -1,0 +1,67 @@
+@model IEnumerable<Csharp_project.Models.Work>
+
+@{
+    ViewData["Title"] = "Топ-50 произведений";
+}
+
+<h1>Топ-50 произведений</h1>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <form asp-action="Top50" method="get" class="row g-3">
+            <div class="col-md-3">
+                <select name="genre" class="form-select">
+                    <option value="">Все жанры</option>
+                    @foreach (var genre in Enum.GetValues(typeof(Csharp_project.Models.Genre)))
+                    {
+                        <option value="@genre" selected="@(ViewBag.Genre?.ToString() == genre.ToString())">@genre</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="sortBy" class="form-select">
+                    <option value="rating" selected="@(ViewBag.SortBy == "rating")">По рейтингу</option>
+                    <option value="comments" selected="@(ViewBag.SortBy == "comments")">По комментариям</option>
+                    <option value="genre" selected="@(ViewBag.SortBy == "genre")">По жанру</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary">Применить</button>
+                <a asp-action="Top50" class="btn btn-secondary">Сбросить</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Жанр</th>
+            <th>Рейтинг</th>
+            <th>Комментарии</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int rank = 1; }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@rank</td>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@(item.Author?.Login ?? "Удаленный пользователь")</td>
+                <td>@Html.DisplayFor(modelItem => item.Genre)</td>
+                <td>@(item.Ratings.Any() ? item.Ratings.Average(r => r.Value).ToString("F1") : "0")</td>
+                <td>@item.Comments.Count</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Читать</a>
+                </td>
+            </tr>
+            rank++;
+        }
+    </tbody>
+</table>
+

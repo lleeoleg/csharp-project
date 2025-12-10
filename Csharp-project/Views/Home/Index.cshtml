@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Добро пожаловать на Писательскую платформу!</h1>
+    <p class="lead">Публикуйте свои произведения, читайте работы других авторов и делитесь мнениями</p>
+    <hr />
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h3>Публикуйте</h3>
+            <p>Зарегистрируйтесь и поделитесь своими произведениями с миром</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Читайте</h3>
+            <p>Открывайте для себя новые произведения различных жанров</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Оценивайте</h3>
+            <p>Выставляйте рейтинги и оставляйте комментарии</p>
+        </div>
+    </div>
+    <div class="mt-4">
+        <a class="btn btn-primary btn-lg" asp-controller="Works" asp-action="Index">Посмотреть произведения</a>
+        <a class="btn btn-success btn-lg" asp-controller="Works" asp-action="Top50">Топ-50 произведений</a>
+    </div>
+</div>
